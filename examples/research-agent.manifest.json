@@ -1,0 +1,99 @@
+{
+  "name": "research-agent",
+  "version": "2.0.0",
+  "description": "An AI agent that conducts web research and synthesizes information",
+  "author": "Research Labs",
+  "license": "Apache-2.0",
+  "capabilities": [
+    {
+      "name": "web-search",
+      "description": "Search the web for information on a topic",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "maxResults": { "type": "integer" },
+          "freshness": { "type": "string" }
+        },
+        "required": ["query"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "results": { "type": "array" },
+          "totalFound": { "type": "integer" }
+        }
+      },
+      "reliability": 0.98,
+      "latency": "fast",
+      "cost": "low"
+    },
+    {
+      "name": "extract-content",
+      "description": "Extract and parse content from web pages",
+      "input": {
+        "type": "object",
+        "properties": {
+          "urls": { "type": "array" },
+          "selector": { "type": "string" }
+        },
+        "required": ["urls"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "array" },
+          "metadata": { "type": "object" }
+        }
+      },
+      "reliability": 0.90,
+      "latency": "moderate",
+      "cost": "low"
+    },
+    {
+      "name": "synthesize",
+      "description": "Synthesize information from multiple sources into a coherent summary",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sources": { "type": "array" },
+          "topic": { "type": "string" },
+          "format": { "type": "string" }
+        },
+        "required": ["sources", "topic"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": { "type": "string" },
+          "citations": { "type": "array" },
+          "confidence": { "type": "number" }
+        }
+      },
+      "reliability": 0.85,
+      "latency": "slow",
+      "cost": "moderate"
+    }
+  ],
+  "requirements": {
+    "models": ["claude-3-opus", "gpt-4"],
+    "tools": ["web-browser", "search-api"],
+    "memory": "2GB",
+    "permissions": [
+      "network:outbound",
+      "browser:control"
+    ]
+  },
+  "behaviors": {
+    "autonomy": "autonomous",
+    "errorHandling": "fallback",
+    "timeout": 600,
+    "maxIterations": 20,
+    "concurrency": 5
+  },
+  "communication": {
+    "protocols": ["a2a", "mcp"],
+    "accepts": ["research-query", "fact-check"],
+    "delegates": ["deep-analysis", "data-visualization"]
+  }
+}

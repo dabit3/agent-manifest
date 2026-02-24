@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-manifest.dev/schema/v1",
+  "title": "Agent Manifest",
+  "description": "Standard schema for declaring AI agent capabilities, inputs, outputs, and behaviors",
+  "type": "object",
+  "required": ["name", "version", "capabilities"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Unique identifier for the agent",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the agent",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of what this agent does"
+    },
+    "author": {
+      "type": "string",
+      "description": "Agent author or maintainer"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL for agent documentation or homepage"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier"
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "List of capabilities this agent provides",
+      "items": {
+        "$ref": "#/definitions/capability"
+      },
+      "minItems": 1
+    },
+    "requirements": {
+      "type": "object",
+      "description": "Runtime requirements for this agent",
+      "properties": {
+        "models": {
+          "type": "array",
+          "description": "Compatible LLM models",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "description": "Required external tools or APIs",
+          "items": {
+            "type": "string"
+          }
+        },
+        "memory": {
+          "type": "string",
+          "description": "Minimum memory requirement",
+          "pattern": "^\\d+(MB|GB)$"
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Required permissions",
+          "items": {
+            "type": "string",
+            "enum": [
+              "filesystem:read",
+              "filesystem:write",
+              "network:outbound",
+              "network:inbound",
+              "shell:execute",
+              "browser:control",
+              "secrets:access",
+              "human:approval"
+            ]
+          }
+        }
+      }
+    },
+    "behaviors": {
+      "type": "object",
+      "description": "Behavioral characteristics of the agent",
+      "properties": {
+        "autonomy": {
+          "type": "string",
+          "description": "Level of autonomous operation",
+          "enum": ["supervised", "semi-autonomous", "autonomous"]
+        },
+        "errorHandling": {
+          "type": "string",
+          "description": "How the agent handles errors",
+          "enum": ["fail-fast", "retry", "escalate", "fallback"]
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Default timeout in seconds for operations",
+          "minimum": 1
+        },
+        "maxIterations": {
+          "type": "integer",
+          "description": "Maximum iterations for agentic loops",
+          "minimum": 1
+        },
+        "concurrency": {
+          "type": "integer",
+          "description": "Maximum concurrent operations",
+          "minimum": 1,
+          "default": 1
+        }
+      }
+    },
+    "communication": {
+      "type": "object",
+      "description": "Communication interfaces for multi-agent scenarios",
+      "properties": {
+        "protocols": {
+          "type": "array",
+          "description": "Supported communication protocols",
+          "items": {
+            "type": "string",
+            "enum": ["a2a", "mcp", "openai-functions", "langchain-tools", "custom"]
+          }
+        },
+        "accepts": {
+          "type": "array",
+          "description": "Task types this agent can accept from others",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delegates": {
+          "type": "array",
+          "description": "Task types this agent may delegate to others",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "capability": {
+      "type": "object",
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Capability identifier",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this capability does"
+        },
+        "input": {
+          "$ref": "#/definitions/schema",
+          "description": "Input schema for this capability"
+        },
+        "output": {
+          "$ref": "#/definitions/schema",
+          "description": "Output schema for this capability"
+        },
+        "examples": {
+          "type": "array",
+          "description": "Example inputs and outputs",
+          "items": {
+            "type": "object",
+            "properties": {
+              "input": {},
+              "output": {},
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reliability": {
+          "type": "number",
+          "description": "Expected reliability score (0-1)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "latency": {
+          "type": "string",
+          "description": "Expected latency category",
+          "enum": ["instant", "fast", "moderate", "slow"]
+        },
+        "cost": {
+          "type": "string",
+          "description": "Expected cost category",
+          "enum": ["free", "low", "moderate", "high"]
+        }
+      }
+    },
+    "schema": {
+      "type": "object",
+      "description": "JSON Schema for input/output validation",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {},
+        "additionalProperties": {}
+      }
+    }
+  }
+}

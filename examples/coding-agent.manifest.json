@@ -1,0 +1,115 @@
+{
+  "name": "coding-agent",
+  "version": "1.0.0",
+  "description": "An AI agent that writes, reviews, and refactors code",
+  "author": "Example Corp",
+  "homepage": "https://github.com/example/coding-agent",
+  "license": "MIT",
+  "capabilities": [
+    {
+      "name": "write-code",
+      "description": "Generate code from natural language specifications",
+      "input": {
+        "type": "object",
+        "properties": {
+          "specification": { "type": "string" },
+          "language": { "type": "string" },
+          "framework": { "type": "string" }
+        },
+        "required": ["specification", "language"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string" },
+          "explanation": { "type": "string" },
+          "files": { "type": "array" }
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "specification": "A function that reverses a string",
+            "language": "python"
+          },
+          "output": {
+            "code": "def reverse_string(s: str) -> str:\n    return s[::-1]",
+            "explanation": "Uses Python slice notation to reverse the string"
+          },
+          "description": "Simple function generation"
+        }
+      ],
+      "reliability": 0.92,
+      "latency": "moderate",
+      "cost": "moderate"
+    },
+    {
+      "name": "review-code",
+      "description": "Review code for bugs, style issues, and improvements",
+      "input": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string" },
+          "language": { "type": "string" },
+          "focusAreas": { "type": "array" }
+        },
+        "required": ["code"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "issues": { "type": "array" },
+          "suggestions": { "type": "array" },
+          "score": { "type": "number" }
+        }
+      },
+      "reliability": 0.88,
+      "latency": "fast",
+      "cost": "low"
+    },
+    {
+      "name": "refactor-code",
+      "description": "Refactor code to improve quality while preserving behavior",
+      "input": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string" },
+          "goals": { "type": "array" }
+        },
+        "required": ["code"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "refactoredCode": { "type": "string" },
+          "changes": { "type": "array" }
+        }
+      },
+      "reliability": 0.85,
+      "latency": "moderate",
+      "cost": "moderate"
+    }
+  ],
+  "requirements": {
+    "models": ["claude-3-opus", "claude-3-sonnet", "gpt-4", "gpt-4-turbo"],
+    "tools": ["syntax-highlighter", "linter"],
+    "memory": "1GB",
+    "permissions": [
+      "filesystem:read",
+      "filesystem:write",
+      "network:outbound"
+    ]
+  },
+  "behaviors": {
+    "autonomy": "semi-autonomous",
+    "errorHandling": "retry",
+    "timeout": 300,
+    "maxIterations": 10,
+    "concurrency": 3
+  },
+  "communication": {
+    "protocols": ["a2a", "mcp", "openai-functions"],
+    "accepts": ["code-generation", "code-review", "refactoring"],
+    "delegates": ["test-generation", "documentation"]
+  }
+}
