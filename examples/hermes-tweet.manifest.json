@@ -1,0 +1,145 @@
+{
+  "name": "hermes-tweet",
+  "version": "0.1.8",
+  "description": "A Hermes Agent plugin for supervised X/Twitter research, reading, and publishing workflows.",
+  "author": "Xquik",
+  "homepage": "https://github.com/Xquik-dev/hermes-tweet",
+  "license": "MIT",
+  "capabilities": [
+    {
+      "name": "explore-x",
+      "description": "Plan X/Twitter searches and publishing workflows without network access.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "goal": { "type": "string" },
+          "audience": { "type": "string" },
+          "constraints": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["goal"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "plan": { "type": "array", "items": { "type": "string" } },
+          "requiredApproval": { "type": "boolean" }
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "goal": "Prepare a launch-monitoring workflow for a new agent plugin"
+          },
+          "output": {
+            "plan": ["search relevant X/Twitter posts", "summarize themes", "draft an approval-ready reply"],
+            "requiredApproval": true
+          },
+          "description": "Plan a monitored social workflow before using read or action tools"
+        }
+      ],
+      "reliability": 0.95,
+      "latency": "fast",
+      "cost": "low"
+    },
+    {
+      "name": "read-x",
+      "description": "Retrieve and summarize public X/Twitter content for agent workflows.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "limit": { "type": "integer" }
+        },
+        "required": ["query"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": { "type": "array" },
+          "summary": { "type": "string" }
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "query": "Hermes Agent plugin launch",
+            "limit": 10
+          },
+          "output": {
+            "items": [],
+            "summary": "No matching public posts were returned in this example."
+          },
+          "description": "Read public X/Twitter context for a launch-monitoring workflow"
+        }
+      ],
+      "reliability": 0.9,
+      "latency": "moderate",
+      "cost": "low"
+    },
+    {
+      "name": "publish-x",
+      "description": "Publish X/Twitter actions only after explicit operator approval.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": { "type": "string" },
+          "payload": { "type": "object" },
+          "operatorApproved": { "type": "boolean" }
+        },
+        "required": ["action", "payload", "operatorApproved"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "action": "post",
+            "payload": {
+              "text": "Approved launch update for Hermes Tweet."
+            },
+            "operatorApproved": true
+          },
+          "output": {
+            "status": "queued",
+            "message": "The approved action is ready for the publishing service."
+          },
+          "description": "Publish only after operator approval is explicit"
+        }
+      ],
+      "reliability": 0.85,
+      "latency": "moderate",
+      "cost": "low"
+    }
+  ],
+  "requirements": {
+    "models": ["hermes-agent-compatible"],
+    "tools": ["hermes-plugin-runtime", "xquik-api-key"],
+    "memory": "256MB",
+    "permissions": ["network:outbound", "secrets:access", "human:approval"]
+  },
+  "behaviors": {
+    "autonomy": "supervised",
+    "errorHandling": "escalate",
+    "timeout": 120,
+    "maxIterations": 5,
+    "concurrency": 1
+  },
+  "communication": {
+    "protocols": ["mcp", "custom"],
+    "accepts": ["social-research", "tweet-read", "tweet-action"],
+    "delegates": ["operator-approval"]
+  },
+  "metadata": {
+    "runtime": "Hermes Agent plugin",
+    "safety": "write actions require explicit operator approval",
+    "category": "social-media",
+    "source": "https://github.com/Xquik-dev/hermes-tweet",
+    "xquikApiDocumentation": "https://docs.xquik.com/api-reference/overview",
+    "disclosure": "Xquik is an independent third-party service. Not affiliated with X Corp. \"Twitter\" and \"X\" are trademarks of X Corp."
+  }
+}
